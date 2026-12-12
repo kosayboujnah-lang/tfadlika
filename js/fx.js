@@ -13,14 +13,17 @@ let parts = [];
 let raf = 0;
 const CONF_COLORS = ['#FFDA35', '#FF4747', '#8B5CF6', '#38BDF8', '#2ED47A', '#FFF8E8', '#FF6FB5'];
 
-export function confetti({ count = 120, emojis = null, x = 0.5, y = 0.35 } = {}) {
+// power: قوّة الانفجار (1 = عادي)، size: حجم الإيموجي، el: يخرج من وسط العنصر
+export function confetti({ count = 120, emojis = null, x = 0.5, y = 0.35, power = 1, size = 28, el = null } = {}) {
   if (reduced()) return;
   const c = canvas(); const dpr = Math.min(2, devicePixelRatio || 1);
   c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+  let ox = innerWidth * x, oy = innerHeight * y;
+  if (el) { const r = el.getBoundingClientRect(); ox = r.left + r.width / 2; oy = r.top + r.height / 2; }
   for (let i = 0; i < count; i++) {
-    const a = Math.random() * Math.PI * 2; const sp = 4 + Math.random() * 9;
+    const a = Math.random() * Math.PI * 2; const sp = (4 + Math.random() * 9) * power;
     parts.push({
-      x: innerWidth * x, y: innerHeight * y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 6,
+      x: ox, y: oy, size, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 6 * power,
       w: 6 + Math.random() * 8, h: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
       color: CONF_COLORS[i % CONF_COLORS.length], life: 0, max: 90 + Math.random() * 60,
       emoji: emojis ? emojis[i % emojis.length] : null,
@@ -49,7 +52,7 @@ function loop(dpr) {
     if (!p.noGrav) { p.vy += 0.28; p.vx *= 0.985; }
     const alpha = Math.min(1, (p.max - p.life) / 30);
     g.save(); g.globalAlpha = alpha; g.translate(p.x, p.y); g.rotate(p.r);
-    if (p.emoji) { g.font = '28px serif'; g.textAlign = 'center'; g.fillText(p.emoji, 0, 0); }
+    if (p.emoji) { g.font = `${p.size || 28}px serif`; g.textAlign = 'center'; g.fillText(p.emoji, 0, 0); }
     else { g.fillStyle = p.color; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
     g.restore();
   }

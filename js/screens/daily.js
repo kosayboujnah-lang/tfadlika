@@ -110,7 +110,8 @@ export function dailyScreen(view) {
           box.classList.remove('shaking'); box.classList.add('open'); play('box');
           const prize = 20 + Math.floor(Math.random() * 5) * 10;
           state.daily.boxOpened = today; save();
-          confetti({ count: 120, emojis: ['🪙', '⭐', '✨'] });
+          // انفجار صغير وخفيف يخرج من الصندوق برك
+          confetti({ count: 14, emojis: ['🪙', '✨'], el: box, power: 0.55, size: 22 });
           setTimeout(() => {
             box.parentElement.innerHTML = `<div class="answer-reveal">+${prize} 🪙</div><p class="title-l">مبروك! ${line('win')}</p>`;
             award(prize, area);
