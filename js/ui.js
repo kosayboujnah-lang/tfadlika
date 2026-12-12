@@ -76,7 +76,7 @@ export function buildNav() {
     <div class="side-foot">
       <div class="side-mascot-slot"></div>
       <div class="row between" style="padding:0 6px">${coinsPill()}<span class="level-chip" data-level-chip></span></div>
-      <p class="signature" style="margin:6px 0 0" dir="ltr">Designed &amp; Developed by <button data-href="#/creator">Kosay</button></p>
+      <p class="signature" style="margin:6px 0 0" dir="ltr">Developed by <button data-href="#/creator">Kosay Studio</button> · ${TN_FLAG}</p>
     </div>`;
   const slot = side.querySelector('.side-mascot-slot');
   const m = createMascot({ className: 'side-mascot' });
@@ -178,7 +178,9 @@ export function speak(mascotEl, text, ms = 2400) {
   setTimeout(() => { b.style.transition = 'opacity .3s'; b.style.opacity = '0'; setTimeout(() => b.remove(), 320); }, ms);
 }
 
-export const signature = () => `<p class="signature" dir="ltr">Designed &amp; Developed by <button data-href="#/creator">${CREATOR.name}</button> · ${CREATOR.studio}</p>`;
+// علم تونس مرسوم (الإيموجي 🇹🇳 يطلع «TN» على Windows)
+export const TN_FLAG = '<svg class="tn-flag" viewBox="0 0 30 20" role="img" aria-label="Tunisia"><rect width="30" height="20" fill="#E70013"/><circle cx="15" cy="10" r="5" fill="#fff"/><circle cx="15" cy="10" r="3.75" fill="#E70013"/><circle cx="15.95" cy="10" r="3" fill="#fff"/><polygon fill="#E70013" points="13.9,10 15.35,9.53 15.35,8 16.25,9.24 17.7,8.77 16.8,10 17.7,11.23 16.25,10.76 15.35,12 15.35,10.47"/></svg>';
+export const signature = () => `<p class="signature" dir="ltr">Developed by <button data-href="#/creator">${CREATOR.studio}</button> · Made in Tunisia ${TN_FLAG}${CREATOR.site ? ` · <a href="${CREATOR.site}/?ref=tfadlika" target="_blank" rel="noopener" data-studio-link>kosay-studio.vercel.app</a>` : ''}</p>`;
 
 // تأخير بسيط يحترم reduced-motion
 export const wait = (ms) => new Promise((r) => setTimeout(r, reduced() ? Math.min(ms, 60) : ms));

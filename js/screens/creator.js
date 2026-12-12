@@ -1,7 +1,7 @@
-// Meet the Creator — صفحة تعريفية بـ KOSAY STUDIO (بلا معلومات شخصية).
+// Meet the Creator — صفحة تعريفية بـ Kosay Studio (بلا معلومات شخصية).
 import { CREATOR } from '../config.js';
 import { kosayLogo } from '../kosay-studio.js';
-import { topbar, bindBack, bindHref } from '../ui.js';
+import { topbar, bindBack, bindHref, TN_FLAG } from '../ui.js';
 import { play } from '../sound.js';
 
 export function creatorScreen(view) {
@@ -13,8 +13,13 @@ export function creatorScreen(view) {
     <section class="card mt stack">
       <h2 class="title-l">👋 أنا ${CREATOR.name}</h2>
       <p style="margin:0">مصمّم ومطوّر، ومؤسّس <b>${CREATOR.studio}</b>. نحبّ نحوّل الضحكة التونسية والثقافة متاعنا لتجارب رقمية حيّة تجمع العايلة.</p>
-      <p style="margin:0"><b>Tfadlika</b> هو أوّل مشروع كبير من الاستوديو: منصّة فيها تخمام وضحك وجوّ تونسي، مصنوعة بكل حبّ 🇹🇳</p>
-      ${CREATOR.youtube ? `<a class="btn red" href="${CREATOR.youtube}" target="_blank" rel="noopener">▶️ قناتي على YouTube</a>` : '<button class="btn ghost" disabled>▶️ قناة YouTube — قريباً</button>'}
+      <p style="margin:0"><b>Tfadlika</b> هو أوّل مشروع كبير من الاستوديو: منصّة فيها تخمام وضحك وجوّ تونسي، مصنوعة بكل حبّ ${TN_FLAG}</p>
+      ${CREATOR.youtube ? `<a class="btn red" href="${CREATOR.youtube}" target="_blank" rel="noopener">▶️ قناة Kosay Studio على YouTube</a>` : ''}
+    </section>
+    <section class="card mt stack studio-credit">
+      <p class="sc-line" dir="ltr"><b>Developed by Kosay Studio</b><span>Made in Tunisia ${TN_FLAG}</span></p>
+      <p style="margin:0">ألعاب وتطبيقات أخرى من نفس الاستوديو تستنّى فيك في الموقع الرسمي.</p>
+      ${CREATOR.site ? `<a class="btn" href="${CREATOR.site}/?ref=tfadlika" target="_blank" rel="noopener" data-studio-link>✦ تعرّف على Kosay Studio</a>` : ''}
     </section>
     <section class="card mt stack">
       <h2 class="title-l">🛠️ كيفاش تصنع Tfadlika؟</h2>
@@ -26,7 +31,7 @@ export function creatorScreen(view) {
         <li>الخطوط: Alexandria و Tajawal (Google Fonts، رخصة OFL)</li>
       </ul>
     </section>
-    <p class="signature">Tfadlika — موش أي جوّ، جوّ تونسي! 🇹🇳<br>Designed &amp; Developed by ${CREATOR.name} · ${CREATOR.studio}</p>
+    <p class="signature">Tfadlika — موش أي جوّ، جوّ تونسي! ${TN_FLAG}<br>Developed by ${CREATOR.studio} · Made in Tunisia ${TN_FLAG}</p>
     <div class="center"><button class="btn" data-href="#/home">🏠 الرئيسية</button></div>
   </div>`;
   bindBack(view);

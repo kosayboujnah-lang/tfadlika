@@ -1,6 +1,6 @@
 // Service Worker: يخلّي Tfadlika يخدم حتى بلا إنترنت بعد أوّل زيارة.
 // كي تبدّل ملفات التطبيق، زيد رقم النسخة باش الكاش يتجدّد.
-const VERSION = 'tfadlika-v3';
+const VERSION = 'tfadlika-v4';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/styles.css',
   './data/content.json', './icons/icon.svg',

@@ -5,9 +5,11 @@
 
 export const CREATOR = {
   name: 'Kosay',
-  studio: 'KOSAY STUDIO',
-  // حطّ هوني رابط قناتك على YouTube (مثال: 'https://www.youtube.com/@...'). إذا فارغ، الزر يتخبّى.
-  youtube: '',
+  studio: 'Kosay Studio',
+  // الموقع الرسمي متاع الاستوديو (زر «تعرّف على Kosay Studio»)
+  site: 'https://kosay-studio.vercel.app',
+  // قناة YouTube الرسمية. إذا فارغ، الزر يتخبّى.
+  youtube: 'https://www.youtube.com/@KosayStudio',
 };
 
 // المستويات حسب الخبرة XP
