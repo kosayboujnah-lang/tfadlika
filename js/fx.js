@@ -42,10 +42,23 @@ export function rain(emojis, count = 40) {
   }
   if (!raf) loop(dpr);
 }
+// نمسحو الكانفاس الكل بأبعادو الحقيقية (موش innerHeight): على التليفون
+// طول الشاشة يتبدّل كي شريط العنوان يبان/يتخبّى، وكان نمسحو بـ innerHeight يقعد شريط تحت موش ممسوح.
+function wipe(c) { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); }
+
+// يمسح أي بقايا على الكانفاس (يتنادى كي نبدّلو الصفحة). الاحتفالات اللي تخدم توّا يكمّلو.
+// force = true يوقف حتى الاحتفالات اللي تخدم.
+export function clearFx(force = false) {
+  if (force) { parts = []; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  const c = canvas(); if (c && !raf) wipe(c);
+}
+
 function loop(dpr) {
   const c = canvas(); const g = c.getContext('2d');
+  // كي الشاشة تتبدّل (شريط العنوان، تدوير التليفون) نعاودو نقيسو الكانفاس
+  if (c.width !== Math.round(innerWidth * dpr) || c.height !== Math.round(innerHeight * dpr)) { c.width = innerWidth * dpr; c.height = innerHeight * dpr; }
+  wipe(c);
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.clearRect(0, 0, innerWidth, innerHeight);
   parts = parts.filter((p) => p.life < p.max && p.y < innerHeight + 60);
   for (const p of parts) {
     p.life++; p.x += p.vx; p.y += p.vy; p.r += p.vr;
@@ -57,7 +70,7 @@ function loop(dpr) {
     g.restore();
   }
   if (parts.length) raf = requestAnimationFrame(() => loop(dpr));
-  else { raf = 0; g.clearRect(0, 0, innerWidth, innerHeight); }
+  else { raf = 0; wipe(c); }
 }
 
 // ---------- نجوم صغيرة تخرج من عنصر ----------

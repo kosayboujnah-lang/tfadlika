@@ -4,7 +4,7 @@
 // =========================================================
 import { state, onChange } from './store.js';
 import { play } from './sound.js';
-import { countUp, enhance, reduced } from './fx.js';
+import { countUp, enhance, reduced, clearFx } from './fx.js';
 import { createMascot } from './mascot.js';
 import { CREATOR } from './config.js';
 import { esc } from './content.js';
@@ -34,6 +34,7 @@ function render() {
   const v = view();
   v.innerHTML = '';
   document.body.classList.toggle('bare', path === '/onboarding');
+  clearFx();
   window.scrollTo(0, 0);
   for (const r of routes) {
     const m = path.match(r.re);
