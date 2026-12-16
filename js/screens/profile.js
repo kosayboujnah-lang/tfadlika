@@ -8,6 +8,7 @@ import { play, unlockAudio } from '../sound.js';
 import { confetti, stars } from '../fx.js';
 import { esc } from '../content.js';
 import { applyTheme } from '../app.js';
+import { say as voice, voiceOn, voiceVolume, setVoice, setVoiceVolume } from '../voice.js';
 
 export function profileScreen(view) {
   let shopTab = 'hat';
@@ -51,6 +52,8 @@ export function profileScreen(view) {
             <h2 class="title-l">⚙️ الإعدادات</h2>
             <div class="setting"><span>🔊 المؤثرات الصوتية</span><button class="switch" role="switch" aria-checked="${state.settings.sound}" data-sw="sound" aria-label="الصوت"></button></div>
             <div class="setting"><label for="vol">🎚️ مستوى الصوت</label><input id="vol" type="range" min="0" max="1" step="0.1" value="${state.settings.volume}"></div>
+            <div class="setting"><span>🗣️ صوت فلفول</span><button class="switch" role="switch" aria-checked="${voiceOn()}" data-voice-sw aria-label="صوت فلفول"></button></div>
+            <div class="setting"><label for="vvol">🐱 علوّ صوت فلفول</label><input id="vvol" type="range" min="0" max="1" step="0.1" value="${voiceVolume()}"></div>
             <div class="setting"><span>🐢 تقليل الحركة</span><button class="switch" role="switch" aria-checked="${state.settings.reducedMotion}" data-sw="reducedMotion" aria-label="تقليل الحركة"></button></div>
             <div class="setting"><label for="bd">🎂 عيد ميلادك <small class="muted">(يتحفظ كان عندك)</small></label><input id="bd" type="date" value="${p.birthday ? '2000-' + p.birthday : ''}"></div>
             <div class="setting"><span>📲 ثبّت التطبيق</span><button class="btn sm ghost" data-install>كيفاش؟</button></div>
@@ -116,6 +119,9 @@ export function profileScreen(view) {
       if (k === 'sound' && state.settings.sound) { unlockAudio(); play('correct'); }
       if (k === 'reducedMotion') applyTheme();
     }));
+    const vsw = view.querySelector('[data-voice-sw]');
+    vsw.addEventListener('click', () => { setVoice(!voiceOn()); vsw.setAttribute('aria-checked', String(voiceOn())); if (voiceOn()) voice('reward'); });
+    view.querySelector('#vvol').addEventListener('change', (e) => { setVoiceVolume(e.target.value); voice('correct'); });
     view.querySelector('#vol').addEventListener('change', (e) => { state.settings.volume = Number(e.target.value); save(); play('coin'); });
     view.querySelector('#bd').addEventListener('change', (e) => { state.profile.birthday = e.target.value ? e.target.value.slice(5) : ''; save(); toast('تسجّل! نحتفلو بيك في نهارك 🎂', '🎈'); });
     view.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', editProfile));

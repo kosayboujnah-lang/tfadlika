@@ -8,6 +8,7 @@ import { play } from '../sound.js';
 import { confetti, shake, stars } from '../fx.js';
 import { award, recordAnswer, checkAchievements } from '../game.js';
 import { shareSheet } from '../share.js';
+import { say as voice } from '../voice.js';
 
 const C = 2 * Math.PI * 70;
 
@@ -36,6 +37,7 @@ export function speedScreen(view) {
     for (const n of ['3', '2', '1', 'يلّا!']) {
       main.innerHTML = `<div class="center" style="padding:80px 0"><div class="title-xl reveal-anim" style="font-size:90px">${n}</div></div>`;
       play(n === 'يلّا!' ? 'correct' : 'tick');
+      if (n === '3') voice('challenge');
       await wait(n === 'يلّا!' ? 450 : 650);
       if (!main.isConnected) return;
     }
@@ -110,6 +112,7 @@ export function speedScreen(view) {
     const m = createMascot({ mood: record ? 'dance' : right ? 'happy' : 'oops' });
     if (record) setBase(m, 'dance');
     main.querySelector('.m-slot').appendChild(m);
+    voice(record && prev > 0 ? 'record' : right >= 5 ? 'win' : 'lose', { el: m, mood: false });
     if (record || right >= 5) { confetti(); play('win'); }
     award(score, main.querySelector('.title-xl'));
     main.querySelector('[data-again]').addEventListener('click', () => countdown(dur));

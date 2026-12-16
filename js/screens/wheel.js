@@ -6,6 +6,7 @@ import { play } from '../sound.js';
 import { reduced, confetti } from '../fx.js';
 import { award, checkAchievements } from '../game.js';
 import { showContent } from './surprise.js';
+import { say as voice } from '../voice.js';
 
 const SEGS = [
   { label: 'لغز', icon: '💡', color: '#8B5CF6', act: { type: 'riddle' } },
@@ -74,7 +75,7 @@ export function wheelScreen(view) {
     state.stats.spins++; save(); checkAchievements();
     view.querySelector('[data-spins]').textContent = state.stats.spins;
     const s = SEGS[target];
-    setMood(m, 'happy', 1500); play('correct');
+    setMood(m, 'happy', 1500); play('correct'); voice('reward', { el: m, mood: false });
     confetti({ count: 60 });
     if (s.act.coins) { award(s.act.coins, view.querySelector('.wheel-hub')); return; }
     if (s.act.go) { setTimeout(() => go(s.act.go), 700); return; }

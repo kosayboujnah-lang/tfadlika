@@ -8,6 +8,7 @@ import { countUp, enhance, reduced, clearFx } from './fx.js';
 import { createMascot } from './mascot.js';
 import { CREATOR } from './config.js';
 import { esc } from './content.js';
+import { voiceButton } from './voice.js';
 
 const view = () => document.getElementById('view');
 const routes = [];
@@ -112,6 +113,7 @@ export function topbar(title, icon, backTo = '#/home') {
   return `<header class="topbar">
     <button class="icon-btn" data-back="${backTo}" aria-label="رجوع">→</button>
     <h1><span class="em" aria-hidden="true">${icon}</span>${title}</h1>
+    ${voiceButton()}
     ${coinsPill()}
   </header>`;
 }

@@ -8,6 +8,7 @@ import { play } from '../sound.js';
 import { confetti, stars, shake } from '../fx.js';
 import { award, recordAnswer, checkAchievements } from '../game.js';
 import { shareSheet } from '../share.js';
+import { say as voice } from '../voice.js';
 
 const DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الإربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
@@ -89,8 +90,8 @@ export function dailyScreen(view) {
     state.daily.history[today] = { id: item.id, correct: ok };
     save();
     recordAnswer(item.category, ok);
-    if (ok) { play('correct'); stars(btn, 12); award(POINTS.daily, btn); confetti(); }
-    else { play('wrong'); shake(btn); award(15, btn); }
+    if (ok) { play('correct'); stars(btn, 12); award(POINTS.daily, btn); confetti(); voice('win'); }
+    else { play('wrong'); shake(btn); award(15, btn); voice('lose'); }
     checkAchievements();
     setTimeout(render, 1600);
   }
@@ -107,7 +108,7 @@ export function dailyScreen(view) {
         if (box.classList.contains('shaking')) return;
         box.classList.add('shaking'); play('tick');
         setTimeout(() => {
-          box.classList.remove('shaking'); box.classList.add('open'); play('box');
+          box.classList.remove('shaking'); box.classList.add('open'); play('box'); voice('reward');
           const prize = 20 + Math.floor(Math.random() * 5) * 10;
           state.daily.boxOpened = today; save();
           // انفجار صغير وخفيف يخرج من الصندوق برك

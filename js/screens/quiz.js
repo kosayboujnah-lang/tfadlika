@@ -8,6 +8,7 @@ import { play } from '../sound.js';
 import { stars, shake, confetti } from '../fx.js';
 import { award, recordAnswer } from '../game.js';
 import { shareSheet } from '../share.js';
+import { say as voice } from '../voice.js';
 
 const CATS = {
   riddles: { cat: 'riddle', title: 'خمّم يا معلّم', icon: '💡', modes: [['choices', 'اختيارات'], ['hidden', 'إجابة مخفية']], timer: true },
@@ -185,11 +186,11 @@ export function quizScreen(view, { cat: key }, query) {
       const base = it.category === 'riddle' ? POINTS.riddle[it.difficulty] || 10 : POINTS[it.category] || 10;
       const pts = hintUsed ? Math.ceil(base / 2) : base;
       play('correct'); stars(el || m, 12); award(pts, el || m);
-      setMood(m, 'happy', 1800); say(line('correct'));
+      setMood(m, 'happy', 1800); say(voice('correct', { el: m, mood: false }) || line('correct'));
     } else {
       play(timeout ? 'timeup' : 'wrong');
       if (el) shake(el.closest('.opt') || el);
-      setMood(m, 'oops', 1500); say(line(timeout ? 'timeout' : 'wrong'));
+      setMood(m, 'oops', 1500); say(voice('wrong', { el: m, mood: false }) || line(timeout ? 'timeout' : 'wrong'));
     }
     const fb = main.querySelector('.feedback-slot');
     const showAns = !hiddenMode && (!correct || mode === 'type');
@@ -217,7 +218,7 @@ export function quizScreen(view, { cat: key }, query) {
         <button class="btn block ghost" data-home>🏠 الرئيسية</button>
       </div></div>`;
     if (ratio >= 0.6) { confetti(); play('win'); setBase(m, 'dance'); } else setBase(m, 'idle');
-    say(ratio >= 0.6 ? line('win') : line('encourage'));
+    say(voice(ratio >= 0.6 ? 'win' : 'lose', { el: m, mood: false }) || (ratio >= 0.6 ? line('win') : line('encourage')));
     if (score === total) setTimeout(() => award(25, main.querySelector('.title-xl')), 500);
     main.querySelector('[data-again]').addEventListener('click', () => { queue = freshOrder(C.cat); idx = 0; score = 0; renderQuestion(); });
     main.querySelector('[data-home]').addEventListener('click', () => go('#/home'));

@@ -1,12 +1,12 @@
 // Service Worker: يخلّي Tfadlika يخدم حتى بلا إنترنت بعد أوّل زيارة.
 // كي تبدّل ملفات التطبيق، زيد رقم النسخة باش الكاش يتجدّد.
-const VERSION = 'tfadlika-v4';
+const VERSION = 'tfadlika-v5';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/styles.css',
   './data/content.json', './icons/icon.svg',
   './js/app.js', './js/config.js', './js/store.js', './js/content.js', './js/sound.js',
   './js/fx.js', './js/mascot.js', './js/ui.js', './js/game.js', './js/share.js',
-  './js/kosay-studio.js', './js/eggs.js',
+  './js/kosay-studio.js', './js/eggs.js', './js/voice.js', './assets/voice/felfoul/lines.json',
   './js/screens/intro.js', './js/screens/onboarding.js', './js/screens/home.js',
   './js/screens/discover.js', './js/screens/challenges.js', './js/screens/favorites.js',
   './js/screens/profile.js', './js/screens/quiz.js', './js/screens/jokes.js',

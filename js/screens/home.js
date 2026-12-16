@@ -9,6 +9,7 @@ import { homeSurprises } from '../eggs.js';
 import { surprise } from './surprise.js';
 import { play } from '../sound.js';
 import { favLabel } from './favorites.js';
+import { say as voice, voiceButton } from '../voice.js';
 
 function greeting() {
   const h = new Date().getHours();
@@ -33,6 +34,7 @@ export function homeScreen(view) {
         <div style="font-family:var(--font-display);font-weight:800;font-size:18px">${greeting()} يا ${esc(p.name)} 👋</div>
         <span class="level-chip">${lvl.icon} المستوى ${lvl.num} · ${lvl.name}</span>
       </div>
+      ${voiceButton()}
       ${coinsPill()}
     </header>
 
@@ -107,6 +109,8 @@ export function homeScreen(view) {
   const special = homeSurprises(m);
   bubble.textContent = special || (state.visits <= 1 ? line('welcome') : `${line('welcome')} ${['جاهز للتخمام؟', 'نضحكو شوية؟', 'عندي لغز ليك!'][state.visits % 3]}`);
   if (!special) setTimeout(() => setMood(m, 'idle'), 2200);
+  // ترحيب صوتي مرّة وحدة في كل زيارة
+  if (!sessionStorage.getItem('tf:greeted')) { sessionStorage.setItem('tf:greeted', '1'); voice('enter', { el: m, mood: false }); }
 
   view.querySelectorAll('[data-href]').forEach(bindHref);
   view.querySelector('[data-surprise]').addEventListener('click', (e) => { play('whoosh'); surprise(e.currentTarget); });

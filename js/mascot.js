@@ -81,6 +81,8 @@ function svg() {
       <path class="mouth oops" d="M85 132 Q90 126 95 132 Q100 138 105 132 Q110 126 115 132" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path class="mouth sleep" d="M94 130 Q100 134 106 130" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
       <ellipse class="mouth o" cx="100" cy="131" rx="6" ry="8" fill="#6B1F2A" stroke="${INK}" stroke-width="2"/>
+      <!-- فم الحكي: يتحلّ ويتسكّر حسب علوّ الصوت (--talk) -->
+      <g class="mouth talk"><ellipse cx="100" cy="130" rx="10" ry="9" fill="#6B1F2A" stroke="${INK}" stroke-width="2.5"/><ellipse cx="100" cy="135" rx="5.5" ry="3" fill="#FF7A8A"/></g>
       <!-- مؤثرات -->
       <g class="fx tears"><path d="M58 106 q-6 10 0 14 q6 -4 0 -14Z" fill="#7FD3FF"/><path d="M142 106 q-6 10 0 14 q6 -4 0 -14Z" fill="#7FD3FF"/></g>
       <path class="fx sweat" d="M156 70 q-9 14 0 19 q9 -5 0 -19Z" fill="#9FE1FF" stroke="${INK}" stroke-width="1.5"/>
@@ -115,6 +117,15 @@ export function createMascot({ mood = 'idle', className = '', label = 'فلفو�
   registry.add(el);
   el.addEventListener('click', () => window.dispatchEvent(new CustomEvent('mascot-tap', { detail: el })));
   return el;
+}
+
+// فلافل الظاهرين في الشاشة توّا (باش يحرّكو فمّهم كي يحكي)
+export function visibleMascots() {
+  return [...registry].filter((el) => {
+    if (!el.isConnected) { registry.delete(el); return false; }
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+  });
 }
 
 // تبديل الحالة لمدّة ثم الرجوع للحالة الأساسية

@@ -9,6 +9,7 @@ import { floatText, confetti } from './fx.js';
 import { toast, modal, refreshHud } from './ui.js';
 import { createMascot } from './mascot.js';
 import { line } from './content.js';
+import { say as voice } from './voice.js';
 
 export function levelOf(xp = state.xp) {
   let idx = 0;
@@ -51,13 +52,14 @@ export function checkAchievements() {
     if (!state.achievements[a.id] && a.test(state)) {
       state.achievements[a.id] = Date.now();
       save();
-      setTimeout(() => { toast(`إنجاز جديد: <b>${a.name}</b>`, a.icon, 3200); play('box'); }, 400);
+      setTimeout(() => { toast(`إنجاز جديد: <b>${a.name}</b>`, a.icon, 3200); play('box'); voice('reward'); }, 400);
     }
   }
 }
 
 function levelUp(lvl) {
   play('levelup');
+  setTimeout(() => voice('reward'), 500);
   confetti({ count: 160 });
   const wrap = document.createElement('div');
   wrap.className = 'center stack';
