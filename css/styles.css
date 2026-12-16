@@ -332,6 +332,12 @@ body.bare #sidebar { display: none !important; }
 .mascot[data-mood="oops"] .mouth.oops, .mascot[data-mood="sleep"] .mouth.sleep, .mascot[data-mood="surprise"] .mouth.o { display: inline; }
 .mascot[data-mood="think"] .fx.think, .mascot[data-mood="sleep"] .fx.zzz, .mascot[data-mood="happy"] .fx.stars,
 .mascot[data-mood="dance"] .fx.stars, .mascot[data-mood="oops"] .fx.sweat, .mascot[data-mood="laugh"] .fx.tears { display: inline; }
+/* فلفول يحكي: نخبّيو الفم العادي ونوريو فم الحكي اللي يتحلّ حسب --talk */
+.mascot.talking .mouth:not(.talk) { display: none !important; }
+.mascot.talking .mouth.talk { display: inline; transform-box: fill-box; transform-origin: 50% 20%; transform: scale(calc(.75 + var(--talk, 0) * .35), calc(.18 + var(--talk, 0) * 1.05)); transition: transform 60ms linear; }
+.mascot.talking .m-head { animation: talkNod .32s ease-in-out infinite alternate; }
+@keyframes talkNod { to { translate: 0 -1.5px; rotate: 1.5deg; } }
+.voice-btn[aria-pressed="false"] { opacity: .6; }
 .mascot[data-mood="sleep"] .m-lid { animation: none; transform: scaleY(1); }
 .mascot[data-mood="laugh"] .m-lid { animation: none; transform: scaleY(.55); }
 .mascot[data-mood="sleep"] .m-all { animation: breathe 4.5s ease-in-out infinite; }

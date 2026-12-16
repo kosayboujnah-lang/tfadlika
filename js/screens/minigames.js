@@ -7,6 +7,7 @@ import { createMascot, setMood, setBase } from '../mascot.js';
 import { play } from '../sound.js';
 import { confetti, stars, shake, enhance } from '../fx.js';
 import { award, checkAchievements } from '../game.js';
+import { say as voice } from '../voice.js';
 
 const GAMES = [
   { id: 'memory', title: 'لعبة الذاكرة', sub: 'لقّى الكلمة ومعناها', icon: '🧠', color: 'c-violet' },
@@ -26,6 +27,7 @@ export function gamesScreen(view) {
 function gameDone(pts, el) {
   state.stats.games++; save();
   award(pts, el); confetti(); play('win'); checkAchievements();
+  voice('win');
 }
 
 export function gameScreen(view, { game }) {
@@ -160,7 +162,7 @@ function reaction(main) {
       else {
         const avg = Math.round(tries.reduce((a, b) => a + b, 0) / 3);
         const best = state.stats.reactionBest;
-        if (!best || avg < best) { state.stats.reactionBest = avg; save(); main.querySelector('[data-best]').textContent = avg + ' ms'; }
+        if (!best || avg < best) { state.stats.reactionBest = avg; save(); main.querySelector('[data-best]').textContent = avg + ' ms'; if (best) voice('record'); }
         set('idle', `المعدّل: ${avg} ms ${avg < 300 ? '🚀 يا وحش!' : avg < 450 ? '👏 باهي!' : '🐢 زيد ركّز!'} — اضغط باش تعاود`);
         gameDone(POINTS.reaction + (avg < 300 ? 10 : 0), pad);
       }

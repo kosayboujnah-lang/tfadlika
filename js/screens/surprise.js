@@ -9,6 +9,7 @@ import { award, recordAnswer } from '../game.js';
 import { POINTS } from '../config.js';
 import { markSeen, toggleFav, isFav } from '../store.js';
 import { shareSheet } from '../share.js';
+import { say as voice } from '../voice.js';
 
 const KEYS = { riddle: 'riddles', joke: 'jokes', proverb: 'proverbs', culture: 'culture', word: 'words' };
 const ANIM = { riddle: 'reveal-anim', joke: 'reveal-anim', proverb: 'scroll-unroll', culture: 'reveal-anim', word: 'reveal-anim' };
@@ -63,10 +64,10 @@ export function showContent(type, title) {
       box.querySelectorAll('.opt').forEach((x) => { if (x.dataset.o === q.answer) x.classList.add('correct'); else if (x === b) x.classList.add('wrong'); else x.classList.add('dim'); });
       recordAnswer(item.category, ok); markSeen(item.category, item.id);
       if (ok) {
-        play('correct'); stars(b, 10); setMood(m, 'happy', 1800);
+        play('correct'); stars(b, 10); setMood(m, 'happy', 1800); voice('correct', { el: m, mood: false });
         const pts = item.category === 'riddle' ? POINTS.riddle[item.difficulty] : POINTS[item.category];
         award(pts, b);
-      } else { play('wrong'); shake(b); setMood(m, 'oops', 1500); }
+      } else { play('wrong'); shake(b); setMood(m, 'oops', 1500); voice('wrong', { el: m, mood: false }); }
       box.querySelector('.fb').innerHTML = `<p class="center" style="font-weight:800">${ok ? line('correct') : line('wrong')}</p>${q.explanation ? `<div class="explain">${q.explanation}</div>` : ''}`;
     }));
   }

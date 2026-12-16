@@ -23,6 +23,7 @@ import { wheelScreen } from './screens/wheel.js';
 import { dailyScreen } from './screens/daily.js';
 import { gamesScreen, gameScreen } from './screens/minigames.js';
 import { creatorScreen } from './screens/creator.js';
+import { initVoice } from './voice.js';
 
 // الألوان والخلفية والحركة حسب اختيارات المستخدم
 export function applyTheme() {
@@ -61,7 +62,7 @@ async function boot() {
   applyTheme();
   buildAmbient();
   initParallax();
-  initMascotTracking();
+  initMascotTracking(); initVoice();
   initEggs();
   document.addEventListener('pointerdown', unlockAudio, { once: true });
 
